@@ -3,7 +3,7 @@
 import { useChat } from './ChatProvider'
 import { useSession } from 'next-auth/react'
 import { useEffect, useRef } from 'react'
-import { format, isToday, isYesterday, formatDistanceToNow } from 'date-fns'
+import { format, isToday, isYesterday } from 'date-fns'
 import { Check, CheckCheck, Clock, User } from 'lucide-react'
 
 export default function MessageList() {
@@ -47,7 +47,7 @@ export default function MessageList() {
     }
   }
 
-  const shouldShowDateDivider = (currentMessage: any, previousMessage: any) => {
+  const shouldShowDateDivider = (currentMessage: { createdAt: Date }, previousMessage: { createdAt: Date } | null) => {
     if (!previousMessage) return true
     
     const currentDate = new Date(currentMessage.createdAt)
@@ -69,11 +69,11 @@ export default function MessageList() {
     }
   }
 
-  const isOwnMessage = (message: any) => {
+  const isOwnMessage = (message: { senderId: string }) => {
     return message.senderId === session?.user?.id
   }
 
-  const shouldGroupMessages = (currentMessage: any, previousMessage: any) => {
+  const shouldGroupMessages = (currentMessage: { createdAt: Date; senderId: string }, previousMessage: { createdAt: Date; senderId: string } | null) => {
     if (!previousMessage) return false
     
     const timeDiff = new Date(currentMessage.createdAt).getTime() - new Date(previousMessage.createdAt).getTime()

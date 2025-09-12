@@ -76,8 +76,8 @@ export async function GET(
       )
 
       return NextResponse.json(result)
-    } catch (serviceError: any) {
-      if (serviceError.message === 'User is not a participant in this conversation') {
+    } catch (serviceError: unknown) {
+      if (serviceError instanceof Error && serviceError.message === 'User is not a participant in this conversation') {
         return NextResponse.json(
           { error: 'Access denied. You are not a participant in this conversation.' },
           { status: 403 }

@@ -12,17 +12,17 @@ export default function ConversationList() {
     return formatDistanceToNow(new Date(date), { addSuffix: true })
   }
 
-  const getConversationName = (conversation: any) => {
+  const getConversationName = (conversation: { name?: string; type: string; participants: Array<{ userId: string; user: { name?: string; email: string } }> }) => {
     if (conversation.name) return conversation.name
     
     // For direct conversations, show other participant's name
     return conversation.participants
-      .filter((p: any) => p.userId !== state.activeConversation?.id)
-      .map((p: any) => p.user.name || p.user.email)
+      .filter(p => p.userId !== state.activeConversation?.id)
+      .map(p => p.user.name || p.user.email)
       .join(', ')
   }
 
-  const getLastMessagePreview = (message: any) => {
+  const getLastMessagePreview = (message: { content: string; type: string } | undefined) => {
     if (!message) return 'No messages yet'
     
     switch (message.type) {

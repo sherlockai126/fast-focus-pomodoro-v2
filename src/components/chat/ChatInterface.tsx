@@ -11,7 +11,12 @@ export default function ChatInterface() {
   const { state, setActiveConversation, createConversation, searchUsers } = useChat()
   const [showNewConversation, setShowNewConversation] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-  const [searchResults, setSearchResults] = useState<any[]>([])
+  const [searchResults, setSearchResults] = useState<Array<{
+    id: string;
+    name?: string;
+    email: string;
+    isOnline: boolean;
+  }>>([])
   const [isSearching, setIsSearching] = useState(false)
 
   const handleSearch = async (query: string) => {
@@ -33,7 +38,7 @@ export default function ChatInterface() {
     }
   }
 
-  const handleCreateConversation = async (user: any) => {
+  const handleCreateConversation = async (user: { id: string; name?: string; email: string }) => {
     const conversation = await createConversation('DIRECT', user.id)
     if (conversation) {
       setActiveConversation(conversation)

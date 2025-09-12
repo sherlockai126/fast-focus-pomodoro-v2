@@ -54,7 +54,10 @@ export class MessageService {
       throw new Error('User is not a participant in this conversation')
     }
 
-    const whereClause: any = {
+    const whereClause: {
+      conversationId: string;
+      createdAt?: { lt: Date };
+    } = {
       conversationId
     }
 
@@ -178,7 +181,11 @@ export class MessageService {
       throw new Error('Only the message sender can edit content')
     }
 
-    const updateData: any = {}
+    const updateData: {
+      content?: string;
+      editedAt?: Date;
+      status?: MessageStatus;
+    } = {}
     
     if (updates.content) {
       updateData.content = updates.content.trim()
@@ -316,7 +323,11 @@ export class MessageService {
     const { limit = 50, offset = 0 } = options
 
     // Build where clause
-    const whereClause: any = {
+    const whereClause: {
+      content: { contains: string; mode: 'insensitive' };
+      conversation: { participants: { some: { userId: string } } };
+      conversationId?: string;
+    } = {
       content: {
         contains: query,
         mode: 'insensitive'
